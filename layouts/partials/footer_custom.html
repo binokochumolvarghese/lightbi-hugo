@@ -1,19 +1,19 @@
 
 <!-- Back to top button -->
-<button id="back-to-top" class="back-to-top" aria-label="Back to top">
+<button id="back-to-top" class="back-to-top" aria-label="{{ i18n "backToTop" | default "Back to top" }}">
   <i class="bi bi-arrow-up"></i>
 </button>
 
 <!-- Search modal (Pagefind) -->
-<div class="modal fade" id="searchModal" tabindex="-1" aria-label="Search" aria-modal="true" role="dialog">
+<div class="modal fade" id="searchModal" tabindex="-1" aria-label="{{ i18n "gcseLabelShort" | default "Search" }}" aria-modal="true" role="dialog">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content search-modal-content border-0 shadow-lg">
       <div class="modal-header border-0 pt-3 pb-0 px-4">
         <small class="text-muted">
-          Type to search &nbsp;<kbd class="search-kbd">Esc</kbd> to close
-          &nbsp;&middot;&nbsp;<kbd class="search-kbd">Ctrl K</kbd> to reopen
+          {{ i18n "searchTypeHint" | default "Type to search" }} &nbsp;<kbd class="search-kbd">Esc</kbd> {{ i18n "searchCloseHint" | default "to close" }}
+          &nbsp;&middot;&nbsp;<kbd class="search-kbd">{{ i18n "ctrlK" | default "Ctrl K" }}</kbd> {{ i18n "searchReopenHint" | default "to reopen" }}
         </small>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ i18n "gcseClose" | default "Close" }}"></button>
       </div>
       <div class="modal-body px-4 pb-4 pt-2">
         <div id="pagefind-search"></div>

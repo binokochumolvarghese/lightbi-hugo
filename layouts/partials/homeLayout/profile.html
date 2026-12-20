@@ -13,7 +13,7 @@
         <p class="">{{ .Site.Params.profileExploreText | safeHTML }}</p>
 
         <a href="{{ relLangURL "about/" }}"  class="">
-          <button type="button" class="btn btn-success bg-cgreen mt-2">Explore</button>
+          <button type="button" class="btn btn-success bg-cgreen mt-2">{{ i18n "explore" | default "Explore" }}</button>
         </a>
       </div>
 
@@ -51,8 +51,8 @@
     <div class="container">
     <div class="row mt-5">
       <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-4">
-        <h2 class="fw-medium">Essays</h2>
-        <p class="mt-0">A curated mix of technical essays and daily learnings.</p>
+        <h2 class="fw-medium">{{ i18n "essays" | default "Essays" }}</h2>
+        <p class="mt-0">{{ i18n "essaysDescription" | default "A curated mix of technical essays and daily learnings." }}</p>
       </div>
     </div>
 
@@ -73,7 +73,7 @@
         <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 mb-4">
           <a href="{{ with site.GetPage (index site.Params.mainSections 0) }}{{ .RelPermalink }}{{ else }}{{ relLangURL "posts/" }}{{ end }}" class="link-underline position-relative d-inline-block">
-            Browse all <i class="bi bi-arrow-right"></i>
+            {{ i18n "browseAll" | default "Browse all" }} <i class="bi bi-arrow-right"></i>
           </a>
         </div>
         </div>
@@ -89,8 +89,8 @@
     <div class="container">
       <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-4 mt-4">
-          <h2 class="fw-medium">Notes</h2>
-          <p class="mt-0">A personal mix of poetry, reading notes, social media fragments, and curious reflections.</p>
+          <h2 class="fw-medium">{{ i18n "notes" | default "Notes" }}</h2>
+          <p class="mt-0">{{ i18n "notesDescription" | default "A personal mix of poetry, reading notes, social media fragments, and curious reflections." }}</p>
         </div>
       </div>
 
@@ -109,7 +109,7 @@
         <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-4">
           <div class="row">
             <div class="col-sm-12  col-md-12 col-lg-6 col-xl-6 mb-4">
-              <a href="{{ relLangURL "notes/" }}" class="link-underline position-relative d-inline-block">Browse all <i class="bi bi-arrow-right"></i> </a>
+              <a href="{{ relLangURL "notes/" }}" class="link-underline position-relative d-inline-block">{{ i18n "browseAll" | default "Browse all" }} <i class="bi bi-arrow-right"></i> </a>
             </div>
           </div>
         </div>

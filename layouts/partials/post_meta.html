@@ -8,7 +8,7 @@
 
   <div class="col-sm-12 col-md-5 text-sm-start text-md-end px-0">
     {{ if ne $datestr $lastmodstr }}
-    Last updated on: {{ $lastmodstr }}
+    {{ i18n "lastUpdatedOn" $lastmodstr | default (printf "Last updated on: %s" $lastmodstr) }}
     {{ end }}
 
     {{ if .Site.Params.readingTime }}

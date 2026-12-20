@@ -28,7 +28,7 @@
                     {{ end }}
                 </div>
                 <div class="read-more-section">
-                    <p><a href="{{ .Permalink }}" class="small text-muted text-decoration-none" alt="Link to {{ .Title }}">Read more <i class="bi bi-arrow-right"></i></a> </p>
+                    <p><a href="{{ .Permalink }}" class="small text-muted text-decoration-none" alt="Link to {{ .Title }}">{{ i18n "readMore" | default "Read more" }} <i class="bi bi-arrow-right"></i></a> </p>
                 </div>
             </div>
         </a>

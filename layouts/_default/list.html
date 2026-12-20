@@ -20,7 +20,7 @@
 <div class="container">
  <div class="row font-sans">
    <div class="col-md-12 mt-10">
-      <nav aria-label="Page navigation">
+      <nav aria-label="{{ i18n "pageNavigation" | default "Page navigation" }}">
       <ul class= "pagination justify-content-end">
       {{ template "_internal/pagination.html" . }}
       </ul>

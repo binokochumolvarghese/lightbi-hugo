@@ -3,20 +3,22 @@
     {{- $.Scratch.Add "most_used" (slice $value.Name) }}
   {{- end }}
   {{- if not ($.Scratch.Get "most_used") }}
-    {{- $description := printf "A full overview of all pages with %s, ordered by %s" .Data.Plural .Data.Singular | truncate 180 }}
+    {{- $description := i18n "taxonomyDescription" (dict "Title" .Title "Plural" .Data.Plural "Singular" .Data.Singular) | default (printf "A full overview of all pages with %s, ordered by %s" .Data.Plural .Data.Singular) | truncate 180 }}
     {{- $.Scratch.Set "Description" $description }}
   {{- else }}
-    {{- $description := printf "A full overview of all pages with %s, ordered by %s, such as: %s" .Data.Plural .Data.Singular ( delimit ( $.Scratch.Get "most_used" ) ", " ", and " ) | truncate 180 }}
+    {{- $examples := delimit ( $.Scratch.Get "most_used" ) ", " (i18n "lastListSeparator" | default ", and ") }}
+    {{- $description := i18n "taxonomyDescriptionExamples" (dict "Title" .Title "Plural" .Data.Plural "Singular" .Data.Singular "Examples" $examples) | default (printf "A full overview of all pages with %s, ordered by %s, such as: %s" .Data.Plural .Data.Singular $examples) | truncate 180 }}
     {{- $.Scratch.Set "Description" $description }}
   {{- end }}
 
-  {{- $title := printf "Overview of all pages with %s, ordered by %s" .Data.Plural .Data.Singular }}
+  {{- $title := i18n "taxonomyTitle" (dict "Title" .Title "Plural" .Data.Plural "Singular" .Data.Singular) | default (printf "Overview of all pages with %s, ordered by %s" .Data.Plural .Data.Singular) }}
   {{- $.Scratch.Set "Title" $title }}
 {{- else if eq .Kind "term" }}
-  {{- $description := printf "Overview of all pages with the %s #%s, such as: %s" .Data.Singular $.Title ( index .Pages 0).Title | truncate 160 }}
+  {{- $example := (index .Pages 0).Title }}
+  {{- $description := i18n "termDescription" (dict "Singular" .Data.Singular "Term" $.Title "Example" $example) | default (printf "Overview of all pages with the %s #%s, such as: %s" .Data.Singular $.Title $example) | truncate 160 }}
   {{- $.Scratch.Set "Description" $description }}
 
-  {{- $title := printf "Overview of all pages with the %s #%s" .Data.Singular $.Title }}
+  {{- $title := i18n "termTitle" (dict "Singular" .Data.Singular "Term" $.Title) | default (printf "Overview of all pages with the %s #%s" .Data.Singular $.Title) }}
   {{- $.Scratch.Set "Title" $title }}
 {{- else }}
   {{- $.Scratch.Set "Description" ( .Description | default .Params.subtitle | default .Summary ) }}
