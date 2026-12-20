@@ -46,4 +46,4 @@ Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo
 -  Ut aut reiciendis voluptatibus maiores alias.
 -  consequatur aut perferendis doloribus asperiores repellat.
 
-Links to [features](/en/posts/2020/features-of-lightbi/), [Shortcodes](/en/posts/2020/understanding-hugo-shortcodes/), and [parameters](/en/posts/2020/parameters/) cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. 
+Links to [features]({{< relref "features-of-lightbi" >}}), [Shortcodes]({{< relref "understanding-hugo-shortcodes" >}}), and [parameters]({{< relref "parameters" >}}) cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. 

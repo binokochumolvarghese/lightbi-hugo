@@ -98,6 +98,14 @@ To configure this, use the `previewCardImagePlacement` parameter in the `hugo.to
 
 For more details about parameters you can visit the wiki [here](https://github.com/binokochumolvarghese/lightbi-hugo/wiki/Theme-Parameters).
 
+## Requirements
+
+- **Hugo 0.156.0 or newer.**
+- **Sass:** the theme's stylesheet is written in Sass.
+  - Hugo 0.170 and newer compile it with [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass), which you install separately. Without it, the build fails with `TOCSS-DART: … Dart Sass not found`. The `sass` package from npm doesn't work, because Hugo needs Dart Sass's embedded mode.
+  - Older Hugo versions need the **extended** edition of Hugo, which has Sass built in.
+- **Node.js**, only for the search index (see [Search](#search)).
+
 ## Installation
 
 Install Hugo and create a new site. See [the Hugo documentation](https://gohugo.io/getting-started/quick-start/) for details.
@@ -111,7 +119,26 @@ echo "theme = 'lightbi-hugo'" >> hugo.toml
 hugo server
 ```
 
-After the above copy the contents of `exampleSite` to the `content` folder in your website.
+To start from the example site, copy the contents of `exampleSite` into the **root folder** of your site, not into `content`. It contains `hugo.toml`, `assets/`, `layouts/` and `content/`, which each belong in the folder of the same name:
+
+```
+cp -r themes/lightbi-hugo/exampleSite/. .
+```
+
+This replaces your `hugo.toml` with the example configuration.
+
+## Search
+
+The search uses [Pagefind](https://pagefind.app/). Pagefind builds its index from the finished site, so run it after Hugo:
+
+```
+hugo --gc --minify
+npx pagefind --site public
+```
+
+Then publish the `public` folder. `hugo server` doesn't run this step, so the search doesn't work there, and the browser reports that `pagefind-ui.css` was blocked. That message is harmless.
+
+The search box and its script are in the theme's `layouts/partials/footer_custom.html`. If you override that file to add your own code before `</body>`, copy the theme's version first and add your code to it, or the search stops working.
 
 ## Wiki
 
