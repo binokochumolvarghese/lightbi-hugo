@@ -13,7 +13,7 @@
         {{ $ := . }}
         {{ with partial "get_image" . }}
           {{ if not (strings.Contains $.Content $.Params.image) }}
-            <img src="{{ .RelPermalink }}" alt="{{ .Title }}" class="card-img-bottom rounded img-fluid lazyload">
+            <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" class="card-img-bottom rounded img-fluid lazyload">
           {{ end }}
         {{ end }}
 

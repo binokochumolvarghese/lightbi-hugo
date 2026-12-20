@@ -3,8 +3,8 @@
   font-family: 'Geist';
   font-style: normal;
   font-weight: 100 900;
-  src: url('/fonts/Geist/Geist-VariableFont_wght.ttf') format('truetype-variations'),
-       url('/fonts/Geist/Geist-VariableFont_wght.ttf') format('truetype');
+  src: url('#{$lb-font-path}Geist/Geist-VariableFont_wght.ttf') format('truetype-variations'),
+       url('#{$lb-font-path}Geist/Geist-VariableFont_wght.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -13,8 +13,8 @@
   font-family: 'Geist';
   font-style: italic;
   font-weight: 100 900;
-  src: url('/fonts/Geist/Geist-Italic-VariableFont_wght.ttf') format('truetype-variations'),
-       url('/fonts/Geist/Geist-Italic-VariableFont_wght.ttf') format('truetype');
+  src: url('#{$lb-font-path}Geist/Geist-Italic-VariableFont_wght.ttf') format('truetype-variations'),
+       url('#{$lb-font-path}Geist/Geist-Italic-VariableFont_wght.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -23,8 +23,8 @@
   font-family: 'Geist Mono';
   font-style: normal;
   font-weight: 100 900;
-  src: url('/fonts/Geist/GeistMono-VariableFont_wght.ttf') format('truetype-variations'),
-       url('/fonts/Geist/GeistMono-Italic-VariableFont_wght.ttf') format('truetype');
+  src: url('#{$lb-font-path}Geist/GeistMono-VariableFont_wght.ttf') format('truetype-variations'),
+       url('#{$lb-font-path}Geist/GeistMono-Italic-VariableFont_wght.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -34,8 +34,8 @@
   font-family: 'Libre Baskerville';
   font-style: normal;
   font-weight: 400 700;
-  src: url('/fonts/LibreBaskerville/libre-baskerville-latin-wght-normal.woff2') format('woff2-variations'),
-       url('/fonts/LibreBaskerville/libre-baskerville-latin-wght-normal.woff2') format('woff2');
+  src: url('#{$lb-font-path}LibreBaskerville/libre-baskerville-latin-wght-normal.woff2') format('woff2-variations'),
+       url('#{$lb-font-path}LibreBaskerville/libre-baskerville-latin-wght-normal.woff2') format('woff2');
   font-display: swap;
 }
 
@@ -44,7 +44,7 @@
   font-family: 'Libre Baskerville';
   font-style: italic;
   font-weight: 400 700;
-  src: url('/fonts/LibreBaskerville/libre-baskerville-latin-ext-wght-italic.woff2') format('woff2-variations'),
-       url('/fonts/LibreBaskerville/libre-baskerville-latin-ext-wght-italic.woff2') format('woff2');
+  src: url('#{$lb-font-path}LibreBaskerville/libre-baskerville-latin-ext-wght-italic.woff2') format('woff2-variations'),
+       url('#{$lb-font-path}LibreBaskerville/libre-baskerville-latin-ext-wght-italic.woff2') format('woff2');
   font-display: swap;
 }

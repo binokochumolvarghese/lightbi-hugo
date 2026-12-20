@@ -14,7 +14,7 @@
             </div>
 
             {{ with partial "get_image" . }}
-            <img src="{{ ( .Resize " 500x" ).RelPermalink }}" alt="{{ .Title }}" class="img-fluid lazyload">
+            <img src="{{ ( .Resize " 500x" ).RelPermalink }}" alt="{{ $.Title }}" class="img-fluid lazyload">
             {{ end }}
 
             {{ if .Params.video }}

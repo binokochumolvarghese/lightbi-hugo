@@ -5,14 +5,14 @@
     <div class="row intro-header mt-10 pb-5">
 
       <div class="col-sm-12 col-md-8 col-lg-8">
-        <h2 class="">{{ .Site.Params.profileWelcomeHeading | safeHTML }}</h2>
+        <h1 class="profile-welcome-heading">{{ .Site.Params.profileWelcomeHeading | safeHTML }}</h1>
         <p class="">{{ .Site.Params.profileWelcomeSubHeading | safeHTML }}</p>
 
         <p class="">{{ .Site.Params.profileShortbio | safeHTML }}</p>
 
         <p class="">{{ .Site.Params.profileExploreText | safeHTML }}</p>
 
-        <a href="{{ relLangURL "/about/" }}"  class="">
+        <a href="{{ relLangURL "about/" }}"  class="">
           <button type="button" class="btn btn-success bg-cgreen mt-2">Explore</button>
         </a>
       </div>
@@ -20,10 +20,24 @@
       <div class="col-sm-12 col-md-4 col-lg-4">
       {{ $imgPath := .Site.Params.profilePhoto }}
       {{ with resources.Get $imgPath }}
-        <img 
-          loading="lazy" 
-          src="{{ .RelPermalink }}" 
-          alt="Image of Author"
+        {{- /* Shown at most 250px wide: 1x/2x/3x versions, never larger than the original. SVGs are used as they are. */}}
+        {{- $img := . }}
+        {{- $src := $img.RelPermalink }}
+        {{- $srcset := slice }}
+        {{- if in (slice "jpeg" "png" "webp" "gif" "tiff" "bmp") $img.MediaType.SubType }}
+          {{- range $d := slice 1 2 3 }}
+            {{- $w := mul 250 $d }}
+            {{- if le $w $img.Width }}
+              {{- $r := $img.Resize (printf "%dx" $w) }}
+              {{- if eq $d 1 }}{{ $src = $r.RelPermalink }}{{ end }}
+              {{- $srcset = $srcset | append (printf "%s %dx" $r.RelPermalink $d) }}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        <img
+          src="{{ $src }}"
+          {{- with $srcset }} srcset="{{ delimit . ", " }}"{{ end }}
+          alt="{{ site.Params.Author.name }}"
           class="img-fluid avatar pt-2"
           style="max-width: 250px;"
         >
@@ -46,7 +60,7 @@
     <div class="row">
       <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-4">
         <div class="row">
-          {{ $pag := .Paginate (where site.RegularPages "Type" "in" (slice "posts" ) ) 3 }}
+          {{ $pag := .Paginate (where site.RegularPages "Type" "in" site.Params.mainSections ) 3 }}
           {{ range $pag.Pages }}
           {{ partial "post_preview_card" . }}
           {{ end }}
@@ -58,7 +72,7 @@
       <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-4">
         <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 mb-4">
-          <a href="{{ relLangURL "/posts/" }}" class="link-underline position-relative d-inline-block">
+          <a href="{{ with site.GetPage (index site.Params.mainSections 0) }}{{ .RelPermalink }}{{ else }}{{ relLangURL "posts/" }}{{ end }}" class="link-underline position-relative d-inline-block">
             Browse all <i class="bi bi-arrow-right"></i>
           </a>
         </div>
@@ -95,7 +109,7 @@
         <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-4">
           <div class="row">
             <div class="col-sm-12  col-md-12 col-lg-6 col-xl-6 mb-4">
-              <a href="{{ relLangURL "/notes/" }}" class="link-underline position-relative d-inline-block">Browse all <i class="bi bi-arrow-right"></i> </a>
+              <a href="{{ relLangURL "notes/" }}" class="link-underline position-relative d-inline-block">Browse all <i class="bi bi-arrow-right"></i> </a>
             </div>
           </div>
         </div>

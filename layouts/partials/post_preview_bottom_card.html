@@ -31,7 +31,7 @@
             
            {{ with partial "get_image" . }}
     <div class="image-wrapper">
-        <img src="{{ ( .Resize "500x" ).RelPermalink }}" alt="{{ .Title }}"
+        <img src="{{ ( .Resize "500x" ).RelPermalink }}" alt="{{ $.Title }}"
              class="img-fluid lazyload fixed-img rounded-bottom-4">
     </div>
     {{ end }}

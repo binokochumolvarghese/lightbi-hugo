@@ -24,7 +24,7 @@
 
           {{ if .Site.Params.rss }}
           <li class="list-inline-item">
-            <a href="/index.xml" title="RSS" class="footer-icon-btn">
+            <a href="{{ "index.xml" | relLangURL }}" title="RSS" class="footer-icon-btn">
               <i class="bi bi-rss"></i>
             </a>
           </li>
