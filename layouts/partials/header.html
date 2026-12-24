@@ -23,7 +23,7 @@
 
           {{- if or (eq .Section "posts") (eq .Section "notes") (eq .Section "blog") }}
           <div class="post-breadcrumb text-muted mb-2">
-            <a href="{{ (print "/" .Section "/") | relLangURL }}">&larr; {{ .Section }}</a>
+            <a href="{{ with site.GetPage .Section }}{{ .RelPermalink }}{{ else }}{{ (print .Section "/") | relLangURL }}{{ end }}">&larr; {{ .Section }}</a>
           </div>
           {{- end }}
 

@@ -1,6 +1,6 @@
 <span class="post-meta text-muted">
-  {{ $lastmodstr := default (i18n "dateFormat") .Site.Params.dateformat | .Lastmod.Format }}
-  {{ $datestr := default (i18n "dateFormat") .Site.Params.dateformat | .Date.Format }}
+  {{ $lastmodstr := time.Format (default (i18n "dateFormat") .Site.Params.dateformat) .Lastmod }}
+  {{ $datestr := time.Format (default (i18n "dateFormat") .Site.Params.dateformat) .Date }}
 
   {{ $datestr }}
 

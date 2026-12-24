@@ -6,6 +6,8 @@
   @import url(https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css);
 {{ end }}
 
+// The font files are in static/fonts; the path follows a baseURL with a subfolder.
+$lb-font-path: "{{ "fonts/" | relURL }}";
 @import "fonts.scss";
 
 // Variables
@@ -86,7 +88,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 { font-size: clamp(1.75rem, calc(4vw + 0.5rem), 2.75rem); }
-h2 { font-size: clamp(1.4rem,  calc(3vw + 0.5rem), 2.1rem);  }
+h2, .profile-welcome-heading { font-size: clamp(1.4rem,  calc(3vw + 0.5rem), 2.1rem);  }
 h3 { font-size: clamp(1.2rem,  calc(2.2vw + 0.4rem), 1.6rem); }
 h4 { font-size: clamp(1.05rem, calc(1.6vw + 0.35rem), 1.3rem); }
 h5 { font-size: clamp(0.95rem, calc(1.2vw + 0.3rem), 1.1rem);  }
@@ -681,6 +683,12 @@ footer .list-inline {
   margin: 0;
   font-weight: 300;
   margin-bottom: 10px;
+}
+
+.single-post-card .post-subtitle {
+  font-size: 1rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
 }
 
 .post-preview .post-meta,

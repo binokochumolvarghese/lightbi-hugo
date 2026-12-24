@@ -1,5 +1,5 @@
-{{- $lastmodstr := default (i18n "dateFormat") .Site.Params.dateformat | .Lastmod.Format -}}
-{{- $datestr := default (i18n "dateFormat") .Site.Params.dateformat | .Date.Format -}}
+{{- $lastmodstr := time.Format (default (i18n "dateFormat") .Site.Params.dateformat) .Lastmod -}}
+{{- $datestr := time.Format (default (i18n "dateFormat") .Site.Params.dateformat) .Date -}}
 
 <div class="row post-meta text-muted mt-2">
   <div class="col-sm-12 col-md-7 px-0 mb-1">

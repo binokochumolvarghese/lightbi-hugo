@@ -7,14 +7,14 @@
         "position": 1,
         "item": {
           "@id": "{{ .Site.BaseURL }}",
-          "name": "home"
+          "name": "{{ .Site.Title }}"
         }
     },{
         "@type": "ListItem",
-        "position": 3,
+        "position": 2,
         "item": {
           "@id": "{{ .Permalink }}",
-          "name": "{{ .Title | humanize }}"
+          "name": "{{ .Title }}"
         }
     }]
 }

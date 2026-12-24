@@ -1,4 +1,4 @@
-{{- if eq .Kind "taxonomyTerm" }}
+{{- if eq .Kind "taxonomy" }}
   {{- range $key, $value := .Data.Terms.ByCount }}
     {{- $.Scratch.Add "most_used" (slice $value.Name) }}
   {{- end }}
@@ -12,7 +12,7 @@
 
   {{- $title := printf "Overview of all pages with %s, ordered by %s" .Data.Plural .Data.Singular }}
   {{- $.Scratch.Set "Title" $title }}
-{{- else if eq .Kind "taxonomy" }}
+{{- else if eq .Kind "term" }}
   {{- $description := printf "Overview of all pages with the %s #%s, such as: %s" .Data.Singular $.Title ( index .Pages 0).Title | truncate 160 }}
   {{- $.Scratch.Set "Description" $description }}
 
@@ -40,13 +40,18 @@
 {{- end }}
 {{ end }}
 
+{{- /* Pages 2, 3, … of a list are canonical to themselves. Only sections and terms: the home page layouts call .Paginate with their own arguments. */}}
+{{- $canonical := .Permalink }}
+{{- if in (slice "section" "term") .Kind }}{{ with .Paginator }}{{ if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end }}{{ end }}{{ end }}
+<link rel="canonical" href="{{ $canonical }}">
+
 {{- with .Site.Params.Author.name }}
 <meta name="author" content="{{ . }}">
 {{- end }}
 
 {{- partial "seo/main.html" . }}
 
-<link rel="apple-touch-icon" sizes="180x180" href=" {{ "favicon/apple-touch-icon.png" | absURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "favicon/apple-touch-icon.png" | absURL }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon/favicon-32x32.png"  | absURL }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon/favicon-16x16.png" | absURL }}">
 
@@ -64,7 +69,7 @@
 {{- end -}}
 
 <!-- Pagefind search UI styles (generated after: hugo && npx pagefind --source public) -->
-<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
 
 <!-- Google Fonts -->
 {{- if not .Site.Params.selfHosted -}}
