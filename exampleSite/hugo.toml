@@ -15,6 +15,9 @@ enableRobotsTXT = true
 enableGitInfo = false
 ignoreLogs = ['warning-goldmark-raw-html']
 
+[taxonomies]
+  tag = "tags"
+
 
 [Params]
 selfHosted = true
@@ -23,19 +26,15 @@ dateFormat = "02 January 2006"
 comments = false
 readingTime = false
 wordCount = false
-hideAuthor = false
 useHLJS = true
 socialShare = true
 delayDisqus = true
 showRelatedPosts = true 
-gcse = false
 Lastmod = false
 rss = true 
-pagination = "10"
 description="Your can add your website description here."
-lunrSearch = true
 previewCardImagePlacement = "bottom"
-hidePostImage = false
+showPostImage = true
 tagSubtitle = "Here, you’ll discover the latest notes that explore new insights, and unique perspectives on the world."
 homepageLayout = "profile" #blog
 
@@ -54,8 +53,6 @@ pagerSize = 9
 [Params.Author]
   name = "Bino Kochumol Varghese"
   website = "https://www.binovarghese.com/"
-  authorInfo = "Give everything for your dreams."
-  authorPostImage = "/img/author-post-img.jpg"
   facebook = "username"
   instagram = "username"
   youtube = "user/username" # or channel/channelname
@@ -91,28 +88,28 @@ pagerSize = 9
 
 [[menu.main]]
     name = "Home"
-    url = "/"
+    pageRef = "/"
     weight = 1
 
 [[menu.main]]
     name = "Blog"
-    url = "/posts/"
+    pageRef = "/posts"
     weight = 2
 
 [[menu.main]]
     name = "Notes"
-    url = "/notes/"
+    pageRef = "/notes"
     weight = 3
 
 [[menu.main]]
     name = "Tags"
-    url = "/tags/"
+    pageRef = "/tags"
     weight = 4
 
 
 [[menu.main]]
     name = "About"
-    url = "/about/"
+    pageRef = "/about"
     weight = 6
 
 

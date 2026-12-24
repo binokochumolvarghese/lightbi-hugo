@@ -41,7 +41,7 @@ features = [
   "favicon",
   "bootstrap icons"
   ]
-min_version = "0.41.0"
+min_version = "0.156.0"
 
 [author]
   name = "Bino Kochumol Varghese"
