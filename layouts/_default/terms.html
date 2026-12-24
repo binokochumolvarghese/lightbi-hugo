@@ -15,7 +15,7 @@
               </h2>
               <div id="collapse-{{ $key }}" class="accordion-collapse collapse">
                 <div class="accordion-body">
-                  <a href="{{ $value.Page.RelPermalink }}" class="post-title list-group-item view-all">View all</a>
+                  <a href="{{ $value.Page.RelPermalink }}" class="post-title list-group-item view-all">{{ i18n "viewAll" | default "View all" }}</a>
                   <div class="list-group">
                     {{ range $item := $value.WeightedPages }}
                     <a href="{{$item.Permalink}}" class="list-group-item">{{ $item.Title }}</a>

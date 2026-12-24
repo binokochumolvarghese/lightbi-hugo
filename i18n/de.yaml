@@ -84,3 +84,106 @@
   translation:
     one: "Ein Suchergebnis für „{{ .Term }}“ gefunden"
     other: "{{ .Count }} Suchergebnisse für „{{ .Term }}“ gefunden"
+
+# Post and page text
+- id: onThisPage
+  translation: "Inhalt"
+
+- id: lastUpdatedOn
+  translation: "Zuletzt aktualisiert am {{ . }}"
+
+- id: link
+  translation: "Link"
+
+- id: viewAll
+  translation: "Alle anzeigen"
+
+- id: previous
+  translation: "Zurück"
+
+- id: next
+  translation: "Weiter"
+
+# Home page
+- id: explore
+  translation: "Entdecken"
+
+- id: essays
+  translation: "Essays"
+
+- id: essaysDescription
+  translation: "Eine kuratierte Auswahl technischer Essays und täglicher Erkenntnisse."
+
+- id: notes
+  translation: "Notizen"
+
+- id: notesDescription
+  translation: "Eine persönliche Mischung aus Gedichten, Lesenotizen, Social-Media-Fragmenten und neugierigen Gedanken."
+
+- id: browseAll
+  translation: "Alle anzeigen"
+
+- id: linkToBlog
+  translation: "Zum Blog"
+
+# 404 page (continued)
+- id: pageNotFoundTitle
+  translation: "Seite nicht gefunden"
+
+- id: home
+  translation: "Startseite"
+
+- id: browseTags
+  translation: "Alle Tags"
+
+# Navigation (continued)
+- id: switchLanguage
+  translation: "Sprache wechseln"
+
+- id: pageNavigation
+  translation: "Seitennavigation"
+
+- id: backToTop
+  translation: "Nach oben"
+
+# Sharing
+- id: shareQuestion
+  translation: "Was denkst du über diesen Beitrag?"
+
+- id: shareOn
+  translation: "Auf {{ . }} teilen"
+
+- id: shareByEmail
+  translation: "Per E-Mail teilen"
+
+# Search (continued)
+- id: searchTypeHint
+  translation: "Tippen zum Suchen"
+
+- id: searchCloseHint
+  translation: "zum Schließen"
+
+- id: ctrlK
+  translation: "Strg K"
+
+- id: searchReopenHint
+  translation: "zum erneuten Öffnen"
+
+# Titles and descriptions of taxonomy and term pages
+- id: taxonomyTitle
+  translation: "Übersicht aller Seiten nach {{ .Title }}"
+
+- id: taxonomyDescription
+  translation: "Übersicht aller Seiten nach {{ .Title }}"
+
+- id: taxonomyDescriptionExamples
+  translation: "Übersicht aller Seiten nach {{ .Title }}, zum Beispiel: {{ .Examples }}"
+
+- id: lastListSeparator
+  translation: " und "
+
+- id: termTitle
+  translation: "Alle Seiten zu #{{ .Term }}"
+
+- id: termDescription
+  translation: "Alle Seiten zu #{{ .Term }}, zum Beispiel: {{ .Example }}"

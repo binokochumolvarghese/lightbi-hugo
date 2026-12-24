@@ -1,5 +1,5 @@
 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 mb-4">
-    <a href="{{ .Get " link" }}" aria-label="Link to the blog">
+    <a href="{{ .Get " link" }}" aria-label="{{ i18n "linkToBlog" | default "Link to the blog" }}">
         {{ with .Get "img" }}
         <img src="{{ . }}" class="card-img-top" alt="{{ .Get " alt" }}">
         {{ end }}

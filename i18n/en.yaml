@@ -85,3 +85,106 @@
   translation:
     one: "Found one result for “{{ .Term }}”"
     other: "Found {{ .Count }} results for “{{ .Term }}”"
+
+# Post and page text
+- id: onThisPage
+  translation: "On this page"
+
+- id: lastUpdatedOn
+  translation: "Last updated on: {{ . }}"
+
+- id: link
+  translation: "Link"
+
+- id: viewAll
+  translation: "View all"
+
+- id: previous
+  translation: "Previous"
+
+- id: next
+  translation: "Next"
+
+# Home page
+- id: explore
+  translation: "Explore"
+
+- id: essays
+  translation: "Essays"
+
+- id: essaysDescription
+  translation: "A curated mix of technical essays and daily learnings."
+
+- id: notes
+  translation: "Notes"
+
+- id: notesDescription
+  translation: "A personal mix of poetry, reading notes, social media fragments, and curious reflections."
+
+- id: browseAll
+  translation: "Browse all"
+
+- id: linkToBlog
+  translation: "Link to the blog"
+
+# 404 page (continued)
+- id: pageNotFoundTitle
+  translation: "Page not found"
+
+- id: home
+  translation: "Home"
+
+- id: browseTags
+  translation: "Browse tags"
+
+# Navigation (continued)
+- id: switchLanguage
+  translation: "Switch language"
+
+- id: pageNavigation
+  translation: "Page navigation"
+
+- id: backToTop
+  translation: "Back to top"
+
+# Sharing
+- id: shareQuestion
+  translation: "What are your thoughts on this post?"
+
+- id: shareOn
+  translation: "Share on {{ . }}"
+
+- id: shareByEmail
+  translation: "Share by E-Mail"
+
+# Search (continued)
+- id: searchTypeHint
+  translation: "Type to search"
+
+- id: searchCloseHint
+  translation: "to close"
+
+- id: ctrlK
+  translation: "Ctrl K"
+
+- id: searchReopenHint
+  translation: "to reopen"
+
+# Titles and descriptions of taxonomy and term pages
+- id: taxonomyTitle
+  translation: "Overview of all pages with {{ .Plural }}, ordered by {{ .Singular }}"
+
+- id: taxonomyDescription
+  translation: "A full overview of all pages with {{ .Plural }}, ordered by {{ .Singular }}"
+
+- id: taxonomyDescriptionExamples
+  translation: "A full overview of all pages with {{ .Plural }}, ordered by {{ .Singular }}, such as: {{ .Examples }}"
+
+- id: lastListSeparator
+  translation: ", and "
+
+- id: termTitle
+  translation: "Overview of all pages with the {{ .Singular }} #{{ .Term }}"
+
+- id: termDescription
+  translation: "Overview of all pages with the {{ .Singular }} #{{ .Term }}, such as: {{ .Example }}"

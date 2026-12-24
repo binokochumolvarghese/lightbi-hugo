@@ -8,7 +8,7 @@
 
           <a class="navbar-brand" href="{{ "" | absLangURL }}">{{ .Site.Title }}</a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            aria-controls="navbarNav" aria-expanded="false" aria-label="{{ i18n "toggleNavigation" | default "Toggle navigation" }}">
             <span class="navbar-toggler-icon"></span>
           </button>
 
@@ -50,7 +50,7 @@
             {{ if hugo.IsMultilingual }}
               {{ with .AllTranslations }}
               <li class="nav-item dropdown">
-                <button class="lang-switcher border-0 bg-transparent d-flex align-items-center gap-1" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Switch language">
+                <button class="lang-switcher border-0 bg-transparent d-flex align-items-center gap-1" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ i18n "switchLanguage" | default "Switch language" }}">
                   <span>{{ $.Language.Lang | strings.ToUpper }}</span>
                   <i class="bi bi-chevron-down chevron-icon" style="font-size:0.6rem;"></i>
                 </button>

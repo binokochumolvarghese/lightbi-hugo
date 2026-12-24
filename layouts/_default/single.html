@@ -35,7 +35,7 @@
     {{ if $showToc }}
     <div class="col-lg-3 pt-4 d-none d-lg-block">
       <div class="toc-sidebar">
-        <p class="toc-sidebar-title">On this page</p>
+        <p class="toc-sidebar-title">{{ i18n "onThisPage" | default "On this page" }}</p>
         <nav class="toc-nav">{{ .TableOfContents }}</nav>
       </div>
     </div>
